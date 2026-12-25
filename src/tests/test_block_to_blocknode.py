@@ -1,5 +1,5 @@
 import unittest
-from src.block_functions import BlockType, markdown_to_blocks, block_to_blocktype
+from block_functions import BlockType, markdown_to_blocks, block_to_blocktype
 
 class TestBlockToBlockType(unittest.TestCase):
 

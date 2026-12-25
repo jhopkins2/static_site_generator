@@ -1,4 +1,4 @@
-from src.htmlnode import HTMLNode
+from htmlnode import HTMLNode
 import unittest
 
 class TestHTMLNode(unittest.TestCase):

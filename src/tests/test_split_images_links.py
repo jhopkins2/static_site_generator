@@ -1,6 +1,6 @@
 import unittest
-from src.inline_functions import split_nodes_image, split_nodes_link
-from src.textnode import TextNode, TextType
+from inline_functions import split_nodes_image, split_nodes_link
+from textnode import TextNode, TextType
 
 class test_split_nodes_image_link(unittest.TestCase):
     

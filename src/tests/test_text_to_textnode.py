@@ -1,6 +1,6 @@
 import unittest
-from src.inline_functions import text_to_textnodes
-from src.textnode import TextNode, TextType
+from inline_functions import text_to_textnodes
+from textnode import TextNode, TextType
 
 class TestText2TextNode(unittest.TestCase):
 

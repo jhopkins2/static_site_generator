@@ -1,5 +1,5 @@
 import unittest
-from src.inline_functions import extract_markdown_links, extract_markdown_images
+from inline_functions import extract_markdown_links, extract_markdown_images
 
 class TestExtraction(unittest.TestCase):
 
