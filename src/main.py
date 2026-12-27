@@ -1,10 +1,14 @@
 import os
+import sys
 from copy_tree import copy_recursive
 from markdown_extraction import generate_page_recursive
 
 def main() -> None:
 
-    root = "/home/jhopkins2/workspace/bootdev/static_site_generator"
+    root = "/"
+    if len(sys.argv) == 2:
+        root = sys.argv[1]
+    
     source = os.path.join(root, "static")
     dest = os.path.join(root, "public")
     copy_recursive(source, dest)
