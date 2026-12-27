@@ -11,12 +11,12 @@ def main() -> None:
     
     root = "./"
     source = os.path.join(root, "static")
-    dest = os.path.join(root, "public")
+    dest = os.path.join(root, "docs")
     copy_recursive(source, dest)
 
     template = os.path.join(root, "template.html")
     source = os.path.join(root, "content")
-    dest =  os.path.join(root, "public")
+    dest =  os.path.join(root, "docs")
     generate_page_recursive(source, template, dest, basepath)
 
 if __name__ == "__main__":

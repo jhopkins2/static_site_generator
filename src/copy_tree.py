@@ -3,8 +3,8 @@ import errno
 import shutil
 
 def copy_recursive(src: str, dest: str) -> None:
-    if not os.path.exists(src):
-        os.mkdir(src)
+    if not os.path.exists(dest):
+        os.mkdir(dest)
 
     for item in os.listdir(src):
         new_src = os.path.join(src, item)
