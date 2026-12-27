@@ -1,4 +1,5 @@
 import os
+import pathlib
 from block_functions import markdown_to_html_node
 
 def extract_title(markdown: str) -> str:
@@ -39,6 +40,18 @@ def generate_page(from_path: str, template_path: str, dest_path: str):
     os.makedirs(os.path.dirname(dest_path), exist_ok=True)
     with open(dest_path, 'w') as f:
         f.write(template_content)
+
+def generate_page_recursive(dir_path_content: str, template_path: str, dest_dir_path: str) -> None:
+    contents = os.listdir(dir_path_content)
+    for content in contents:
+        content_path = os.path.join(dir_path_content, content)
+        dest_content_path = os.path.join(dest_dir_path, content)
+        if os.path.isfile(content_path):
+            ext = pathlib.Path(dest_content_path).suffix
+            dest_content_path = dest_content_path.replace(ext, '.html')
+            generate_page(content_path, template_path, dest_content_path)
+        else:
+            generate_page_recursive(content_path, template_path, dest_content_path)
 
 if __name__ == "__main__":
     generate_page("/home/jhopkins2/workspace/bootdev/static_site_generator/content/index.md", "/home/jhopkins2/workspace/bootdev/static_site_generator/template.html", "/home/jhopkins2/workspace/bootdev/static_site_generator/public/index.html")
