@@ -1,16 +1,17 @@
-from copy_tree import copy_tree
+import os
+from copy_tree import copy_recursive
 from markdown_extraction import generate_page_recursive
 
 def main() -> None:
 
     root = "/home/jhopkins2/workspace/bootdev/static_site_generator"
-    source = "static"
-    dest = "public"
-    copy_tree(root, source, dest)
+    source = os.path.join(root, "static")
+    dest = os.path.join(root, "public")
+    copy_recursive(source, dest)
 
-    template = "/home/jhopkins2/workspace/bootdev/static_site_generator/template.html"
-    source = "/home/jhopkins2/workspace/bootdev/static_site_generator/content"
-    dest =  "/home/jhopkins2/workspace/bootdev/static_site_generator/public"
+    template = os.path.join(root, "template.html")
+    source = os.path.join(root, "content")
+    dest =  os.path.join(root, "public")
     generate_page_recursive(source, template, dest)
 
 if __name__ == "__main__":
