@@ -1,0 +1,44 @@
+import os
+from block_functions import markdown_to_html_node
+
+def extract_title(markdown: str) -> str:
+    lines = markdown.split("\n")
+
+    title = ""
+
+    for line in lines:
+        if line.startswith("# "):
+            title = line
+            break
+
+    if not title:
+        raise ValueError("Title not found")
+
+    title = title[2:].strip()
+
+    if not title:
+        raise ValueError("Empty String")
+
+    return title
+
+def generate_page(from_path: str, template_path: str, dest_path: str):
+    print(f"Generating page from {from_path} to {dest_path} using {template_path}\n")
+
+    with open(from_path, 'r') as f:
+        from_content = f.read()
+
+    with open(template_path, 'r') as f:
+        template_content = f.read()
+
+    html_content = markdown_to_html_node(from_content).to_html()
+    title = extract_title(from_content)
+
+    template_content = template_content.replace("{{ Title }}", title)
+    template_content = template_content.replace("{{ Content }}", html_content)
+
+    os.makedirs(os.path.dirname(dest_path), exist_ok=True)
+    with open(dest_path, 'w') as f:
+        f.write(template_content)
+
+if __name__ == "__main__":
+    generate_page("/home/jhopkins2/workspace/bootdev/static_site_generator/content/index.md", "/home/jhopkins2/workspace/bootdev/static_site_generator/template.html", "/home/jhopkins2/workspace/bootdev/static_site_generator/public/index.html")
