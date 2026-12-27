@@ -5,10 +5,11 @@ from markdown_extraction import generate_page_recursive
 
 def main() -> None:
 
-    root = "/"
+    basepath = '/'
     if len(sys.argv) == 2:
-        root = sys.argv[1]
+        basepath = sys.argv[1]
     
+    root = "./"
     source = os.path.join(root, "static")
     dest = os.path.join(root, "public")
     copy_recursive(source, dest)
@@ -16,7 +17,7 @@ def main() -> None:
     template = os.path.join(root, "template.html")
     source = os.path.join(root, "content")
     dest =  os.path.join(root, "public")
-    generate_page_recursive(source, template, dest)
+    generate_page_recursive(source, template, dest, basepath)
 
 if __name__ == "__main__":
     main()
